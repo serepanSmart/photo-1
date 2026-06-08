@@ -1,0 +1,225 @@
+.section {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--sp-24) var(--sp-8);
+}
+
+.inner {
+  max-width: var(--container-content);
+  margin: 0 auto;
+}
+
+/* Header */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  text-align: center;
+  margin-bottom: var(--sp-3);
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  text-align: center;
+  color: var(--color-text);
+  margin-bottom: var(--sp-16);
+}
+
+/* 2-column */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-12);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+  }
+}
+
+/* Info column */
+.infoText {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--sp-6);
+}
+
+.infoEmail {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  margin-bottom: var(--sp-2);
+  transition: opacity var(--t-base);
+}
+
+.infoEmail:hover {
+  opacity: 0.75;
+}
+
+.infoLocation {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--sp-8);
+}
+
+.socialLabel {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--sp-4);
+  display: block;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-8);
+}
+
+.socialLink {
+  display: flex;
+  color: var(--color-text-muted);
+  transition: color var(--t-base);
+}
+
+.socialLink:hover {
+  color: var(--color-accent);
+}
+
+.socialIcon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--color-accent-glow);
+  padding-left: var(--sp-4);
+}
+
+.quoteText {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: var(--sp-2);
+}
+
+.quoteCite {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  opacity: 0.65;
+}
+
+/* Form */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+
+@media (min-width: 480px) {
+  .formRow { grid-template-columns: 1fr 1fr; }
+}
+
+.selectWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+
+.selectLabel {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.select {
+  width: 100%;
+  padding: 0.875rem var(--sp-4);
+  background: var(--select-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--t-base);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.select:focus {
+  border-color: var(--input-border-focus);
+}
+
+.messageWrap {
+  margin-bottom: var(--sp-6);
+}
+
+.submitRow {
+  display: flex;
+}
+
+/* Success state */
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-16) 0;
+  text-align: center;
+}
+
+.successIcon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+}
+
+.successIconSvg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.successTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+}
+
+.successBody {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

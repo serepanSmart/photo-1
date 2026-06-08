@@ -1,0 +1,144 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Background */
+.bg {
+  position: absolute;
+  inset: 0;
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 var(--sp-6);
+  max-width: 54rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--sp-6);
+  animation: fadeInDown 0.6s ease-out both;
+  animation-delay: 0.1s;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
+  font-weight: 400;
+  line-height: 0.92;
+  color: var(--hero-name-color);
+  margin-bottom: var(--sp-6);
+}
+
+.nameWord {
+  display: block;
+}
+
+.nameLetter {
+  display: inline-block;
+  animation: fadeInUp 0.55s ease-out both;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  animation: fadeIn 0.6s ease-out both;
+  animation-delay: 1s;
+}
+
+.dividerLine {
+  display: block;
+  width: 4rem;
+  height: 1px;
+  background: var(--color-accent-glow);
+}
+
+.dividerText {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--color-accent);
+}
+
+.tagline {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  color: var(--hero-tag-color);
+  max-width: 30rem;
+  margin: 0 auto var(--sp-10);
+  line-height: 1.7;
+  animation: fadeIn 0.6s ease-out both;
+  animation-delay: 1.1s;
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  animation: fadeInUp 0.55s ease-out both;
+  animation-delay: 1.3s;
+}
+
+/* Scroll indicator */
+.scroll {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  inset-block-end: var(--sp-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  animation: fadeIn 0.6s ease-out both;
+  animation-delay: 1.8s;
+}
+
+.scrollLabel {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.scrollLine {
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+  animation: bounceDown 2s ease-in-out infinite;
+}

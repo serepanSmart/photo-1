@@ -1,0 +1,13 @@
+.section {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--t-reveal),
+    transform var(--t-reveal);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

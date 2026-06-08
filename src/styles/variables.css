@@ -1,0 +1,180 @@
+/* ════════════════════════════════════════════
+   Design tokens — consumed by all CSS modules
+   ════════════════════════════════════════════ */
+
+:root {
+  /* ─── Typography ──────────────────────── */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
+
+  /* ─── Fluid type scale ────────────────── */
+  --text-xs:   clamp(0.7rem,  0.65rem + 0.25vw, 0.75rem);
+  --text-sm:   clamp(0.85rem, 0.8rem  + 0.25vw, 0.95rem);
+  --text-base: clamp(1rem,    0.95rem + 0.25vw, 1.1rem);
+  --text-lg:   clamp(1.1rem,  1rem    + 0.5vw,  1.3rem);
+  --text-xl:   clamp(1.25rem, 1.1rem  + 0.75vw, 1.6rem);
+  --text-2xl:  clamp(1.5rem,  1.25rem + 1.25vw, 2.2rem);
+  --text-3xl:  clamp(2rem,    1.6rem  + 2vw,    3rem);
+  --text-4xl:  clamp(2.5rem,  2rem    + 2.5vw,  4rem);
+  --text-hero: clamp(3.5rem,  2.5rem  + 5vw,    7rem);
+
+  /* ─── Spacing ─────────────────────────── */
+  --sp-1:  0.25rem;
+  --sp-2:  0.5rem;
+  --sp-3:  0.75rem;
+  --sp-4:  1rem;
+  --sp-6:  1.5rem;
+  --sp-8:  2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+
+  /* ─── Layout ──────────────────────────── */
+  --container-content: 56rem;   /* 896px  – about / contact */
+  --container-wide:    72rem;   /* 1152px – gallery */
+  --container-nav:     80rem;   /* 1280px – header nav */
+  --section-py:        var(--sp-24);
+  --section-px:        var(--sp-8);
+
+  /* ─── Border radius ───────────────────── */
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-full: 9999px;
+
+  /* ─── Transitions ─────────────────────── */
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast:     150ms var(--ease);
+  --t-base:     250ms var(--ease);
+  --t-slow:     400ms var(--ease);
+  --t-reveal:   700ms var(--ease);
+
+  /* ─── Z-index ─────────────────────────── */
+  --z-header:  100;
+  --z-overlay: 200;
+  --z-modal:   300;
+}
+
+/* ════════════════════════════════════════════
+   Dark theme  (default)
+   ════════════════════════════════════════════ */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-bg:          #0a0614;
+  --color-bg-surface:  #110a1e;
+  --color-bg-elevated: #1e1232;
+
+  /* Text */
+  --color-text:           rgba(240, 235, 255, 0.92);
+  --color-text-secondary: rgba(148, 163, 184, 1);
+  --color-text-muted:     rgba(100, 116, 139, 1);
+
+  /* Accent – violet */
+  --color-accent:       #a78bfa;
+  --color-accent-soft:  rgba(167, 139, 250, 0.15);
+  --color-accent-glow:  rgba(167, 139, 250, 0.3);
+  --color-accent-btn:   #7c3aed;
+  --color-accent-hover: #6d28d9;
+
+  /* Borders */
+  --color-border:        rgba(167, 139, 250, 0.12);
+  --color-border-strong: rgba(167, 139, 250, 0.3);
+
+  /* Header */
+  --header-bg-scroll:     rgba(17, 10, 30, 0.96);
+  --header-border-scroll: rgba(167, 139, 250, 0.12);
+  --header-shadow-scroll: 0 4px 32px rgba(0, 0, 0, 0.5);
+  --header-link:          rgba(203, 213, 225, 0.85);
+  --header-link-active:   #a78bfa;
+  --header-link-hover:    #c4b5fd;
+
+  /* Hero */
+  --hero-overlay: linear-gradient(
+    to bottom,
+    rgba(10, 6, 20, 0.88),
+    rgba(10, 6, 20, 0.70),
+    rgba(10, 6, 20, 0.95)
+  );
+  --hero-name-color: rgba(248, 244, 255, 0.96);
+  --hero-tag-color:  rgba(148, 163, 184, 0.85);
+
+  /* Gallery */
+  --gallery-bg:     #160d28;
+  --gallery-border: rgba(167, 139, 250, 0.12);
+
+  /* Input */
+  --input-border:       rgba(167, 139, 250, 0.18);
+  --input-border-focus: #7c3aed;
+  --input-bg:           rgba(255, 255, 255, 0.03);
+
+  /* Select bg (native) */
+  --select-bg: #1e1232;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #2d1b4e;
+}
+
+/* ════════════════════════════════════════════
+   Light theme
+   ════════════════════════════════════════════ */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --color-bg:          #faf7f2;
+  --color-bg-surface:  #f0ebe0;
+  --color-bg-elevated: #ffffff;
+
+  /* Text */
+  --color-text:           #1a0a2e;
+  --color-text-secondary: #4b5563;
+  --color-text-muted:     #9ca3af;
+
+  /* Accent */
+  --color-accent:       #6d28d9;
+  --color-accent-soft:  rgba(109, 40, 217, 0.08);
+  --color-accent-glow:  rgba(109, 40, 217, 0.2);
+  --color-accent-btn:   #6d28d9;
+  --color-accent-hover: #5b21b6;
+
+  /* Borders */
+  --color-border:        rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(109, 40, 217, 0.25);
+
+  /* Header */
+  --header-bg-scroll:     rgba(255, 255, 255, 0.96);
+  --header-border-scroll: rgba(0, 0, 0, 0.06);
+  --header-shadow-scroll: 0 1px 12px rgba(0, 0, 0, 0.07);
+  --header-link:          #374151;
+  --header-link-active:   #6d28d9;
+  --header-link-hover:    #7c3aed;
+
+  /* Hero */
+  --hero-overlay: linear-gradient(
+    to bottom,
+    rgba(250, 247, 242, 0.78),
+    rgba(250, 247, 242, 0.58),
+    rgba(250, 247, 242, 0.90)
+  );
+  --hero-name-color: #1a0a2e;
+  --hero-tag-color:  #4b5563;
+
+  /* Gallery */
+  --gallery-bg:     #e8e0d0;
+  --gallery-border: rgba(0, 0, 0, 0.06);
+
+  /* Input */
+  --input-border:       rgba(0, 0, 0, 0.14);
+  --input-border-focus: #6d28d9;
+  --input-bg:           #ffffff;
+
+  /* Select bg (native) */
+  --select-bg: #ffffff;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #c8b8f0;
+}
