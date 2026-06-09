@@ -16,8 +16,8 @@ export interface CmsService {
 }
 
 const stub: CmsService = {
-  getBlogPosts: async () => [],
-  getGallery: async () => [],
+  getBlogPosts: () => Promise.resolve([]),
+  getGallery: () => Promise.resolve([]),
 };
 
 export const cmsService: CmsService = stub;

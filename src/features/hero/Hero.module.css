@@ -111,7 +111,17 @@
   animation-delay: 1.3s;
 }
 
-/* Scroll indicator */
+/* ─── Scroll indicator ───────────────────── */
+
+/*
+  Local keyframe that embeds translateX(-50%) in every step so
+  the bounce never clobbers the horizontal centering.
+*/
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(14px); }
+}
+
 .scroll {
   background: none;
   border: none;
@@ -119,13 +129,20 @@
   position: absolute;
   inset-block-end: var(--sp-8);
   left: 50%;
-  transform: translateX(-50%);
+
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--sp-2);
-  animation: fadeIn 0.6s ease-out both;
-  animation-delay: 1.8s;
+
+  /*
+    Two animations on different properties — no conflict:
+    fadeIn   → opacity (0 → 1 after 1.8s)
+    scrollBounce → transform (starts after fade finishes at 2.4s)
+  */
+  animation:
+    fadeIn 0.6s ease-out 1.8s both,
+    scrollBounce 1.6s ease-in-out 2.4s infinite;
 }
 
 .scrollLabel {
@@ -138,7 +155,23 @@
 
 .scrollLine {
   width: 1px;
-  height: 2.5rem;
+  height: 2rem;
   background: linear-gradient(to bottom, var(--color-accent), transparent);
-  animation: bounceDown 2s ease-in-out infinite;
+}
+
+.scrollChevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scrollChevronIcon {
+  width: 1.25rem;
+  height: 0.75rem;
+  color: var(--color-accent);
+}
+
+.scrollChevronIcon:last-child {
+  opacity: 0.4;
+  margin-top: -4px;
 }

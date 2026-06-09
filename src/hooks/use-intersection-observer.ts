@@ -21,13 +21,13 @@ export function useIntersectionObserver<T extends Element>({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) { return; }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          if (triggerOnce) observer.unobserve(el);
+          if (triggerOnce) { observer.unobserve(el); }
         } else if (!triggerOnce) {
           setIsVisible(false);
         }

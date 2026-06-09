@@ -19,7 +19,7 @@ function applyTheme(theme: Theme): void {
 function readStoredTheme(): Theme {
   try {
     const stored = localStorage.getItem('theme');
-    if (stored === 'light') return 'light';
+    if (stored === 'light') { return 'light'; }
   } catch {
     // localStorage may be unavailable
   }

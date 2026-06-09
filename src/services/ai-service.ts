@@ -14,8 +14,8 @@ export interface AiService {
 }
 
 const stub: AiService = {
-  chat: async (_message, _history) => '',
-  tagImage: async (_imageUrl) => [],
+  chat: (_message, _history) => Promise.resolve(''),
+  tagImage: (_imageUrl) => Promise.resolve([]),
 };
 
 export const aiService: AiService = stub;

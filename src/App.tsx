@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/features/hero/Hero';
+import { ScrollToTop } from '@/components/ui';
 import styles from './App.module.css';
 
 const About = lazy(() =>
@@ -27,5 +28,6 @@ export const App = (): React.JSX.Element => (
       </Suspense>
     </main>
     <Footer />
+    <ScrollToTop />
   </div>
 );

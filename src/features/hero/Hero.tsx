@@ -65,6 +65,14 @@ export const Hero = (): React.JSX.Element => (
     >
       <span className={styles.scrollLabel} aria-hidden="true">Scroll</span>
       <span className={styles.scrollLine} aria-hidden="true" />
+      <span className={styles.scrollChevrons} aria-hidden="true">
+        <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={styles.scrollChevronIcon}>
+          <path d="M2 2l8 8 8-8" />
+        </svg>
+        <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={styles.scrollChevronIcon}>
+          <path d="M2 2l8 8 8-8" />
+        </svg>
+      </span>
     </button>
   </section>
 );

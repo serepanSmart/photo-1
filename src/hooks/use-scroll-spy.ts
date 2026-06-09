@@ -22,7 +22,7 @@ export function useScrollSpy({ ids, offset = 80 }: Options): string {
 
     ids.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) observer.observe(el);
+      if (el) { observer.observe(el); }
     });
 
     return () => observer.disconnect();

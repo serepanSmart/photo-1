@@ -5,9 +5,9 @@ export interface ContactService {
 }
 
 const stub: ContactService = {
-  submit: async (data) => {
-    // Replace with Formspree, Resend, or custom API
+  submit: (data) => {
     console.warn('ContactService.submit not yet implemented', data);
+    return Promise.resolve();
   },
 };
 

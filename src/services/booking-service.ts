@@ -19,8 +19,8 @@ export interface BookingService {
 }
 
 const stub: BookingService = {
-  book: async (_request) => ({ confirmationId: '' }),
-  getAvailability: async (_month) => [],
+  book: (_request) => Promise.resolve({ confirmationId: '' }),
+  getAvailability: (_month) => Promise.resolve([]),
 };
 
 export const bookingService: BookingService = stub;

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { PROFILE, PROJECT_TYPES, SOCIAL_LINKS } from '@/data';
 import { contactService } from '@/services';
 import { Button, Input, SectionWrapper } from '@/components/ui';
-import type { ContactFormData, ProjectType } from '@/models';
+import type { ContactFormData } from '@/models';
 import styles from './Contact.module.css';
 
 const EMPTY_FORM: ContactFormData = {
@@ -155,7 +155,7 @@ export const Contact = (): React.JSX.Element => {
                     className={styles.select}
                   >
                     {PROJECT_TYPES.map((pt) => (
-                      <option key={pt.value} value={pt.value as ProjectType}>
+                      <option key={pt.value} value={pt.value}>
                         {pt.label}
                       </option>
                     ))}
