@@ -16,10 +16,10 @@ export const PROFILE: PhotographerProfile = {
     lens, I chase those fleeting instants that words can never quite
     capture — a glance, a shaft of afternoon sun, the stillness before
     a storm breaks.`,
-  email: 'hello@elenavasquez.photo',
+  email: 'hello@lerakozlova.photo',
   location: 'Barcelona, Spain',
-  name: 'Elena Vasquez',
-  portrait: 'https://picsum.photos/seed/ev-portrait/600/800',
+  name: 'Lera Kozlova',
+  portrait: 'https://picsum.photos/seed/lk-portrait/600/800',
   stats: [
     { label: 'Years', value: '12+' },
     { label: 'Projects', value: '340+' },
