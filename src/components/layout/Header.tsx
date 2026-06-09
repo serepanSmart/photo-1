@@ -3,13 +3,10 @@ import { useEffect, useState } from 'react';
 import { NAV_LINKS, PROFILE } from '@/data';
 import { useScrollSpy } from '@/hooks';
 import { ThemeToggle } from '@/components/ui';
+import { cx, getInitials, scrollToSection } from '@/utils';
 import styles from './Header.module.css';
 
-const initials = PROFILE.name
-  .split(' ')
-  .map((n) => n[0])
-  .join('');
-
+const initials = getInitials(PROFILE.name);
 const sectionIds = NAV_LINKS.map((l) => l.id);
 
 export const Header = (): React.JSX.Element => {
@@ -30,21 +27,14 @@ export const Header = (): React.JSX.Element => {
     id: string
   ): void => {
     e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection(id);
     setIsMobileOpen(false);
   };
 
   const toggleMobile = (): void => setIsMobileOpen((p) => !p);
 
   return (
-    <header
-      className={[
-        styles.header,
-        isScrolled ? styles.scrolled : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-    >
+    <header className={cx(styles.header, isScrolled && styles.scrolled)}>
       <nav className={styles.nav}>
         <a
           href="#hero"
@@ -61,12 +51,7 @@ export const Header = (): React.JSX.Element => {
               <a
                 href={`#${link.id}`}
                 onClick={(e) => { handleNavClick(e, link.id); }}
-                className={[
-                  styles.navLink,
-                  activeId === link.id ? styles.active : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                className={cx(styles.navLink, activeId === link.id && styles.active)}
               >
                 {link.label}
               </a>
@@ -81,12 +66,7 @@ export const Header = (): React.JSX.Element => {
             onClick={toggleMobile}
             aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileOpen}
-            className={[
-              styles.hamburger,
-              isMobileOpen ? styles.open : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
+            className={cx(styles.hamburger, isMobileOpen && styles.open)}
           >
             <span className={styles.hamburgerLine} />
             <span className={styles.hamburgerLine} />
@@ -95,26 +75,14 @@ export const Header = (): React.JSX.Element => {
         </div>
       </nav>
 
-      <div
-        className={[
-          styles.mobileMenu,
-          isMobileOpen ? styles.open : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
+      <div className={cx(styles.mobileMenu, isMobileOpen && styles.open)}>
         <ul className={styles.mobileList}>
           {NAV_LINKS.map((link) => (
             <li key={link.id}>
               <a
                 href={`#${link.id}`}
                 onClick={(e) => { handleNavClick(e, link.id); }}
-                className={[
-                  styles.mobileLink,
-                  activeId === link.id ? styles.active : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                className={cx(styles.mobileLink, activeId === link.id && styles.active)}
               >
                 {link.label}
               </a>

@@ -1,4 +1,5 @@
 import { useIntersectionObserver } from '@/hooks';
+import { cx } from '@/utils';
 import styles from './SectionWrapper.module.css';
 
 interface SectionWrapperProps {
@@ -9,7 +10,7 @@ interface SectionWrapperProps {
 
 export const SectionWrapper = ({
   children,
-  className = '',
+  className,
   id,
 }: SectionWrapperProps): React.JSX.Element => {
   const { ref, isVisible } = useIntersectionObserver<HTMLElement>({
@@ -21,13 +22,7 @@ export const SectionWrapper = ({
     <section
       ref={ref}
       id={id}
-      className={[
-        styles.section,
-        isVisible ? styles.visible : '',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={cx(styles.section, isVisible && styles.visible, className)}
     >
       {children}
     </section>

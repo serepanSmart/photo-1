@@ -1,10 +1,10 @@
 import { PROFILE } from '@/data';
 import { Button } from '@/components/ui';
+import { scrollToSection } from '@/utils';
 import styles from './Hero.module.css';
 
-const scrollTo = (id: string): void => {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-};
+const NAME_ANIMATION_BASE = 0.3;
+const NAME_ANIMATION_STEP = 0.04;
 
 export const Hero = (): React.JSX.Element => (
   <section id="hero" className={styles.hero}>
@@ -29,7 +29,7 @@ export const Hero = (): React.JSX.Element => (
                 key={ci}
                 className={styles.nameLetter}
                 style={{
-                  animationDelay: `${0.3 + (wi * word.length + ci) * 0.04}s`,
+                  animationDelay: `${NAME_ANIMATION_BASE + (wi * word.length + ci) * NAME_ANIMATION_STEP}s`,
                 }}
               >
                 {char}
@@ -48,10 +48,10 @@ export const Hero = (): React.JSX.Element => (
       <p className={styles.tagline}>{PROFILE.tagline}</p>
 
       <div className={styles.ctas}>
-        <Button onClick={() => { scrollTo('gallery'); }} variant="filled">
+        <Button onClick={() => { scrollToSection('gallery'); }} variant="filled">
           View Portfolio
         </Button>
-        <Button onClick={() => { scrollTo('contact'); }} variant="outline">
+        <Button onClick={() => { scrollToSection('contact'); }} variant="outline">
           Get in Touch
         </Button>
       </div>
@@ -59,7 +59,7 @@ export const Hero = (): React.JSX.Element => (
 
     <button
       type="button"
-      onClick={() => { scrollTo('about'); }}
+      onClick={() => { scrollToSection('about'); }}
       className={styles.scroll}
       aria-label="Scroll to about section"
     >

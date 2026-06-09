@@ -3,7 +3,10 @@ import { useState } from 'react';
 import { GALLERY_FILTERS, GALLERY_ITEMS } from '@/data';
 import { SectionWrapper } from '@/components/ui';
 import type { GalleryCategory, GalleryItem } from '@/models';
+import { cx } from '@/utils';
 import styles from './Gallery.module.css';
+
+const CARD_ANIMATION_STEP_MS = 55;
 
 const GalleryCard = ({ item }: { item: GalleryItem }): React.JSX.Element => (
   <div className={styles.card}>
@@ -40,12 +43,7 @@ export const Gallery = (): React.JSX.Element => {
               key={filter.id}
               type="button"
               onClick={() => { setActive(filter.id); }}
-              className={[
-                styles.pill,
-                active === filter.id ? styles.pillActive : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              className={cx(styles.pill, active === filter.id && styles.pillActive)}
             >
               {filter.label}
             </button>
@@ -57,7 +55,7 @@ export const Gallery = (): React.JSX.Element => {
             <div
               key={item.id}
               className={styles.item}
-              style={{ animationDelay: `${i * 55}ms` }}
+              style={{ animationDelay: `${i * CARD_ANIMATION_STEP_MS}ms` }}
             >
               <GalleryCard item={item} />
             </div>

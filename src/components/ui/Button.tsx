@@ -1,3 +1,4 @@
+import { cx } from '@/utils';
 import styles from './Button.module.css';
 
 interface ButtonProps {
@@ -11,7 +12,7 @@ interface ButtonProps {
 
 export const Button = ({
   children,
-  className = '',
+  className,
   disabled = false,
   onClick,
   type = 'button',
@@ -21,7 +22,8 @@ export const Button = ({
     type={type}
     onClick={onClick}
     disabled={disabled}
-    className={[styles.btn, styles[variant], className].filter(Boolean).join(' ')}
+    aria-disabled={disabled}
+    className={cx(styles.btn, styles[variant], className)}
   >
     {children}
   </button>

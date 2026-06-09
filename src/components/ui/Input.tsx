@@ -1,3 +1,4 @@
+import { cx } from '@/utils';
 import styles from './Input.module.css';
 
 interface InputProps {
@@ -7,20 +8,16 @@ interface InputProps {
   id: string;
   label: string;
   name: string;
-  onBlur?: (
-    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => void;
-  onChange?: (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => void;
+  onBlur?: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   placeholder?: string;
   rows?: number;
-  type?: string;
+  type?: React.HTMLInputTypeAttribute;
   value?: string;
 }
 
 export const Input = ({
-  className = '',
+  className,
   disabled = false,
   error,
   id,
@@ -33,7 +30,7 @@ export const Input = ({
   type = 'text',
   value,
 }: InputProps): React.JSX.Element => (
-  <div className={[styles.field, className].filter(Boolean).join(' ')}>
+  <div className={cx(styles.field, className)}>
     <label htmlFor={id} className={styles.label}>
       {label}
     </label>
@@ -45,13 +42,9 @@ export const Input = ({
         disabled={disabled}
         placeholder={placeholder}
         value={value}
-        onChange={
-          onChange as React.ChangeEventHandler<HTMLTextAreaElement> | undefined
-        }
-        onBlur={
-          onBlur as React.FocusEventHandler<HTMLTextAreaElement> | undefined
-        }
-        className={[styles.control, styles.textarea, error ? styles.error : ''].join(' ')}
+        onChange={onChange ? (e) => { onChange(e); } : undefined}
+        onBlur={onBlur ? (e) => { onBlur(e); } : undefined}
+        className={cx(styles.control, styles.textarea, error && styles.error)}
       />
     ) : (
       <input
@@ -61,13 +54,9 @@ export const Input = ({
         disabled={disabled}
         placeholder={placeholder}
         value={value}
-        onChange={
-          onChange as React.ChangeEventHandler<HTMLInputElement> | undefined
-        }
-        onBlur={
-          onBlur as React.FocusEventHandler<HTMLInputElement> | undefined
-        }
-        className={[styles.control, error ? styles.error : ''].join(' ')}
+        onChange={onChange ? (e) => { onChange(e); } : undefined}
+        onBlur={onBlur ? (e) => { onBlur(e); } : undefined}
+        className={cx(styles.control, error && styles.error)}
       />
     )}
     {error && <p className={styles.errorMsg}>{error}</p>}

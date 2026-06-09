@@ -21,7 +21,7 @@ export const App = (): React.JSX.Element => (
     <Header />
     <main className={styles.main}>
       <Hero />
-      <Suspense>
+      <Suspense fallback={null}>
         <About />
         <Gallery />
         <Contact />

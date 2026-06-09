@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
+
+import { cx } from '@/utils';
 import styles from './ScrollToTop.module.css';
+
+const SCROLL_THRESHOLD = 400;
 
 export const ScrollToTop = (): React.JSX.Element => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const onScroll = (): void => {
-      setVisible(window.scrollY > 400);
+      setVisible(window.scrollY > SCROLL_THRESHOLD);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -21,9 +25,7 @@ export const ScrollToTop = (): React.JSX.Element => {
       type="button"
       onClick={handleClick}
       aria-label="Scroll to top"
-      className={[styles.btn, visible ? styles.visible : '']
-        .filter(Boolean)
-        .join(' ')}
+      className={cx(styles.btn, visible && styles.visible)}
     >
       <svg
         viewBox="0 0 24 24"

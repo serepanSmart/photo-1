@@ -2,6 +2,7 @@ export type { Theme } from './theme';
 export type {
   NavLink,
   PhotographerProfile,
+  SocialIconType,
   SocialLink,
   Stat,
 } from './photographer';
