@@ -113,13 +113,9 @@
 
 /* ─── Scroll indicator ───────────────────── */
 
-/*
-  Local keyframe that embeds translateX(-50%) in every step so
-  the bounce never clobbers the horizontal centering.
-*/
 @keyframes scrollBounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50%       { transform: translateX(-50%) translateY(14px); }
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(14px); }
 }
 
 .scroll {
@@ -128,21 +124,19 @@
   cursor: pointer;
   position: absolute;
   inset-block-end: var(--sp-8);
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: max-content;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--sp-2);
 
-  /*
-    Two animations on different properties — no conflict:
-    fadeIn   → opacity (0 → 1 after 1.8s)
-    scrollBounce → transform (starts after fade finishes at 2.4s)
-  */
   animation:
-    fadeIn 0.6s ease-out 1.8s both,
-    scrollBounce 1.6s ease-in-out 2.4s infinite;
+    fadeIn 0.5s ease-out 1.4s both,
+    scrollBounce 1.6s ease-in-out infinite;
 }
 
 .scrollLabel {
