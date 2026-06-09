@@ -12,3 +12,4 @@ export type {
   GalleryItem,
 } from './gallery';
 export type { ContactFormData, ProjectType } from './contact';
+export type { PricingTier } from './pricing';

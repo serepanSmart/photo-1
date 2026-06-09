@@ -1,6 +1,7 @@
 export type SocialIconType = 'behance' | 'instagram' | 'linkedin';
 
 export interface NavLink {
+  href?: string;
   id: string;
   label: string;
 }

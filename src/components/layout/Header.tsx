@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
 import { NAV_LINKS, PROFILE } from '@/data';
 import { useScrollSpy } from '@/hooks';
+import type { NavLink } from '@/models';
 import { ThemeToggle } from '@/components/ui';
 import { cx, getInitials, scrollToSection } from '@/utils';
 import styles from './Header.module.css';
 
 const initials = getInitials(PROFILE.name);
-const sectionIds = NAV_LINKS.map((l) => l.id);
+const sectionIds = NAV_LINKS.filter((l) => !l.href).map((l) => l.id);
 
 export const Header = (): React.JSX.Element => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const activeId = useScrollSpy({ ids: sectionIds });
 
   useEffect(() => {
@@ -22,40 +26,70 @@ export const Header = (): React.JSX.Element => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = (
+  const handleSectionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string
   ): void => {
-    e.preventDefault();
-    scrollToSection(id);
+    if (isHome) {
+      e.preventDefault();
+      scrollToSection(id);
+    }
     setIsMobileOpen(false);
   };
 
   const toggleMobile = (): void => setIsMobileOpen((p) => !p);
 
+  const renderLink = (link: NavLink, className: string): React.JSX.Element => {
+    if (link.href) {
+      return (
+        <Link
+          to={link.href}
+          onClick={() => setIsMobileOpen(false)}
+          className={cx(className, pathname === link.href && styles.active)}
+        >
+          {link.label}
+        </Link>
+      );
+    }
+    return (
+      <a
+        href={isHome ? `#${link.id}` : `/#${link.id}`}
+        onClick={(e) => {
+          handleSectionClick(e, link.id);
+        }}
+        className={cx(
+          className,
+          isHome && activeId === link.id && styles.active
+        )}
+      >
+        {link.label}
+      </a>
+    );
+  };
+
   return (
     <header className={cx(styles.header, isScrolled && styles.scrolled)}>
       <nav className={styles.nav}>
-        <a
-          href="#hero"
-          onClick={(e) => { handleNavClick(e, 'hero'); }}
-          className={styles.logo}
-          aria-label="Home"
-        >
-          {initials}
-        </a>
+        {isHome ? (
+          <a
+            href="#hero"
+            onClick={(e) => {
+              handleSectionClick(e, 'hero');
+            }}
+            className={styles.logo}
+            aria-label="Home"
+          >
+            {initials}
+          </a>
+        ) : (
+          <Link to="/" className={styles.logo} aria-label="Home">
+            {initials}
+          </Link>
+        )}
 
         <ul className={styles.navList}>
           {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                onClick={(e) => { handleNavClick(e, link.id); }}
-                className={cx(styles.navLink, activeId === link.id && styles.active)}
-              >
-                {link.label}
-              </a>
-            </li>
+            <li key={link.id}>{renderLink(link, styles.navLink)}</li>
           ))}
         </ul>
 
@@ -78,15 +112,7 @@ export const Header = (): React.JSX.Element => {
       <div className={cx(styles.mobileMenu, isMobileOpen && styles.open)}>
         <ul className={styles.mobileList}>
           {NAV_LINKS.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                onClick={(e) => { handleNavClick(e, link.id); }}
-                className={cx(styles.mobileLink, activeId === link.id && styles.active)}
-              >
-                {link.label}
-              </a>
-            </li>
+            <li key={link.id}>{renderLink(link, styles.mobileLink)}</li>
           ))}
         </ul>
       </div>

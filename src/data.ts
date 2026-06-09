@@ -3,6 +3,7 @@ import type {
   GalleryItem,
   NavLink,
   PhotographerProfile,
+  PricingTier,
   ProjectType,
   SocialLink,
 } from '@/models';
@@ -33,6 +34,7 @@ export const NAV_LINKS: NavLink[] = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'gallery', label: 'Gallery' },
+  { href: '/pricing', id: 'pricing', label: 'Pricing' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -177,6 +179,57 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     src: 'https://picsum.photos/seed/g12s/660/450',
     title: 'Rush',
     width: 660,
+  },
+];
+
+// ─── Pricing ─────────────────────────────────
+
+export const PRICING_TIERS: PricingTier[] = [
+  {
+    cta: 'Book a Session',
+    description: 'Ideal for individual portraits and intimate moments.',
+    features: [
+      '2-hour session',
+      '30 curated edits',
+      'Online gallery (30 days)',
+      'Personal print release',
+    ],
+    id: 'essential',
+    name: 'Essential',
+    price: '€350',
+    priceNote: 'per session',
+  },
+  {
+    cta: 'Book a Session',
+    description: 'For couples, families, and personal branding shoots.',
+    features: [
+      'Half-day session (4h)',
+      '80 curated edits',
+      'Online gallery (90 days)',
+      'Full print release',
+      '2 location changes',
+      'Style consultation',
+    ],
+    featured: true,
+    id: 'signature',
+    name: 'Signature',
+    price: '€750',
+    priceNote: 'per session',
+  },
+  {
+    cta: 'Get in Touch',
+    description: 'Tailored for weddings, editorial, and commercial work.',
+    features: [
+      'Full-day coverage',
+      'Unlimited edited images',
+      'Premium album design',
+      'Commercial licence',
+      'Second shooter included',
+      'Rush delivery available',
+    ],
+    id: 'bespoke',
+    name: 'Bespoke',
+    price: 'Custom',
   },
 ];
 

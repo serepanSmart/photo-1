@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom';
+
 import { NAV_LINKS, PROFILE, SOCIAL_LINKS } from '@/data';
 import { SocialIcon } from '@/components/ui';
 import { getInitials, scrollToSection } from '@/utils';
@@ -6,12 +8,17 @@ import styles from './Footer.module.css';
 const monogram = getInitials(PROFILE.name);
 
 export const Footer = (): React.JSX.Element => {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string
   ): void => {
-    e.preventDefault();
-    scrollToSection(id);
+    if (isHome) {
+      e.preventDefault();
+      scrollToSection(id);
+    }
   };
 
   return (
@@ -20,10 +27,10 @@ export const Footer = (): React.JSX.Element => {
         <span className={styles.monogram}>{monogram}</span>
 
         <ul className={styles.navList}>
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.filter((l) => !l.href).map((link) => (
             <li key={link.id}>
               <a
-                href={`#${link.id}`}
+                href={isHome ? `#${link.id}` : `/#${link.id}`}
                 onClick={(e) => { handleNavClick(e, link.id); }}
                 className={styles.navLink}
               >
